@@ -17,6 +17,7 @@ KNOWN = ("amagi.tv jmp2.uk wurl.tv wurl.com frequency.stream stingray.com roku.c
 NOT_MEXICAN = "iptvperu onnethn omxx aynascope onlymex ddns alwaysdata".split()
 CHRISTIAN = ["Dove Channel", "CBN Family", "3ABN Kids", "Positiv TV", "ABN Bible Movies Channel", "Christian Youth Channel CYC",
              "Harmony Gospel Music TV", "3ABN Praise Him Music Network", "TBN UK", "Daystar TV", "theDove TV", "CBN Espanol", "Daystar TV Espanol"]
+HOME = ["HGTV", "This Old House", "Homes Under Hammer", "Tiny House Nation", "Home.Made.Nation", "NBC LX Home", "The Design Network"]
 GROUPS = [(("Kids", "Animation"), "kids"), (("News", "Weather", "Business"), "news"), (("Movies",), "movies"), (("Music",), "music"),
           (("Documentary", "Travel", "Cooking", "Lifestyle", "Outdoor", "Auto", "Science"), "discover"),
           (("Series", "Comedy", "Entertainment", "Classic", "Family", "Culture"), "shows")]
@@ -33,6 +34,8 @@ def sections(src, name, title, group, country, url):
     out = []
     if name in CHRISTIAN and country in ("us", "uk"):
         out.append("christian")
+    if name in HOME and country in ("us", "nz"):
+        out.append("home")
     if country == "mx" and not any(x in host for x in NOT_MEXICAN):
         out.append("mexico")
     if country in ("us", "uk", "ca", "es", "mx") and any(host == k or host.endswith("." + k) for k in KNOWN) \
@@ -104,7 +107,7 @@ def build():
     print(f"{len(good)} of {len(all_)} channels live, {time.time() - t:.0f} s", flush=True)
     if len(good) < len(all_) / 10:  # our own connection dropped, not the channels: keep the last list
         return
-    good.sort(key=lambda c: CHRISTIAN.index(c["n"]) if c["n"] in CHRISTIAN else 99)
+    good.sort(key=lambda c: CHRISTIAN.index(c["n"]) if c["n"] in CHRISTIAN else HOME.index(c["n"]) if c["n"] in HOME else 99)
     with open(OUT + ".new", "w", encoding="utf8") as f:
         json.dump({"at": int(time.time()), "channels": good}, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(OUT + ".new", OUT)

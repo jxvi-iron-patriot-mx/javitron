@@ -69,6 +69,28 @@ nav button.on{color:var(--blue)}
 .tile .x{position:absolute;right:0;top:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center}.tile .x svg{width:26px;height:26px;padding:5px;border-radius:50%;background:rgba(4,6,11,.8)}
 @media (orientation:landscape){.tiles{grid-template-columns:1fr 1fr}#player .screen{max-height:100vh}}
 @media (min-width:700px){.tiles{grid-template-columns:1fr 1fr}}
+/* Remote control: a clear glow on whatever is selected */
+.kb :focus{outline:3px solid var(--blue)!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(20,161,255,.25),0 0 24px rgba(20,161,255,.55)}
+.kb .card:focus{transform:scale(1.06);background:#14243d;z-index:1;position:relative}
+.card{transition:transform .12s}
+.kb nav button:focus{color:#fff;background:#12305a;border-radius:12px}
+/* Big screens: larger everything, readable from the couch */
+@media (min-width:1100px){
+ html{font-size:20px}body{font-size:20px}
+ header{padding:20px 48px}header .lg{height:46px}header .wm{height:20px}header span{font-size:18px}
+ main{max-width:none;padding:0 32px 140px}h1{font-size:40px;padding:10px 16px 20px}h2{font-size:26px}
+ .chip{min-height:60px;font-size:20px;padding:0 22px 0 18px;border-radius:14px}.chip svg{width:26px;height:26px}
+ .chips{gap:12px;padding:6px 16px 22px}
+ .row{gap:18px;padding:8px 16px 18px}.row .card{width:230px}.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+ .card{padding:10px;border-radius:14px}.card i{height:118px}.card b{font-size:19px}.card small{font-size:15px}
+ .bar button{font-size:19px}.more{font-size:20px;min-height:58px}
+ nav{padding:8px 40px 10px}nav button{font-size:16px;min-height:66px}nav svg{width:30px;height:30px}
+ #player{display:grid;grid-template-columns:62% 1fr;grid-template-rows:auto auto auto 1fr;column-gap:24px;padding:28px 32px;overflow:hidden}
+ #player .screen{grid-row:1/5;position:relative;max-height:none;height:auto;align-self:start;border-radius:12px;overflow:hidden}
+ #player .acts{flex-wrap:wrap}#player .acts .act{flex:1 1 30%}
+ #player>.grid{overflow-y:auto;grid-template-columns:1fr 1fr;padding:8px;max-height:46vh;align-content:start}#player>.bar{padding-left:8px}.info h2{font-size:32px}.info p{font-size:18px}.act{min-height:76px;font-size:17px}.act svg{width:28px;height:28px}
+ .tile .who{font-size:18px}#q{height:64px;font-size:22px}#toast{font-size:20px}.go{min-height:66px;font-size:22px}.skip{font-size:19px}
+}
 #gate{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 42%,#0a1c38,var(--bg) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:22px;transition:opacity .45s}
 #gate.off{opacity:0;pointer-events:none}
 #gate .ring{position:relative;width:min(70vw,270px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
@@ -105,9 +127,9 @@ combat:["M6,13V8a4.5,4.5 0,0 1,4.5 -4.5H14a4.5,4.5 0,0 1,4.5 4.5V12L16.5,16H8.5Z
 motor:["M5,21V4","M5,4H20L17.5,8.5L20,13H5","M10,4V13M15,4V13M5,8.5H17.5"],outdoor:["M2.5,19.5L9,7L13,14L15.5,10.5L21.5,19.5Z","M16,5.5a1.8,1.8 0,1 0,3.6 0a1.8,1.8 0,1 0,-3.6 0"],
 mexico:["M5.5,21V3.5","M5.5,4.5H20V14.5H5.5","M10.3,4.5V14.5M15.2,4.5V14.5"],shows:["M3,7H21V19H3Z","M8,3L12,7L16,3"],movies:["M3,10H21V20H3Z","M3,10L4,5.5L20.5,3.5L21,7.5Z","M9,9L11,4.6M14.5,8.4L16.5,4"],
 music:["M9,17.5V5L20,3V15.5","M3.5,17.5a2.75,2.75 0,1 0,5.5 0a2.75,2.75 0,1 0,-5.5 0","M14.5,15.5a2.75,2.75 0,1 0,5.5 0a2.75,2.75 0,1 0,-5.5 0"],news:["M3,5H17V19H5a2,2 0,0 1,-2 -2Z","M17,9H21V17a2,2 0,0 1,-4 0","M6.5,9H13.5M6.5,12.5H13.5M6.5,16H11"],
-discover:["M3,12a9,9 0,1 0,18 0a9,9 0,1 0,-18 0","M15.8,8.2L13.6,13.6L8.2,15.8L10.4,10.4Z"],kids:["M3,12a9,9 0,1 0,18 0a9,9 0,1 0,-18 0","M8,14a4.6,4.6 0,0 0,8 0","M9,9.5V9.6M15,9.5V9.6"],christian:["M12,3V21M6.5,8.5H17.5"],
+discover:["M3,12a9,9 0,1 0,18 0a9,9 0,1 0,-18 0","M15.8,8.2L13.6,13.6L8.2,15.8L10.4,10.4Z"],kids:["M3,12a9,9 0,1 0,18 0a9,9 0,1 0,-18 0","M8,14a4.6,4.6 0,0 0,8 0","M9,9.5V9.6M15,9.5V9.6"],christian:["M12,3V21M6.5,8.5H17.5"],reno:["M3,11L12,3.5L21,11","M5.5,9.5V20H18.5V9.5","M9.5,14.5H14.5M12,12V17"],
 prev:["M15,5L8,12L15,19"],next:["M9,5L16,12L9,19"],down:["M5,9L12,16L19,9"],x:["M6,6L18,18M18,6L6,18"]};
-const SECTIONS = [["football","Football"],["mexico","México"],["combat","Combat"],["shows","Entertainment"],["movies","Movies"],["christian","Christian"],["motor","Motorsport"],["music","Music"],["discover","Discover"],["news","News"],["outdoor","Outdoor"],["kids","Kids"],["sports","All sports"]];
+const SECTIONS = [["football","Football"],["mexico","México"],["combat","Combat"],["shows","Entertainment"],["movies","Movies"],["christian","Christian"],["home","Home & Reno"],["motor","Motorsport"],["music","Music"],["discover","Discover"],["news","News"],["outdoor","Outdoor"],["kids","Kids"],["sports","All sports"]];
 const $ = s => document.querySelector(s);
 function el(tag, props = {}, ...kids){ const e = document.createElement(tag); for (const [k,v] of Object.entries(props)) k in e ? e[k] = v : e.setAttribute(k,v); e.append(...kids.filter(Boolean)); return e }
 function icon(n){ const s = document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("aria-hidden","true"); for (const d of ICONS[n]) { const p = document.createElementNS(s.namespaceURI,"path"); p.setAttribute("d",d); s.append(p) } return s }
@@ -138,7 +160,7 @@ function notice(box){ const n = el("div", {className:"note", hidden:true}); box.
 function card(c, list){
   const img = el("img", {src: /^https?:/.test(c.l) ? c.l : "logo.png", alt:"", loading:"lazy", referrerPolicy:"no-referrer"});
   img.onerror = () => { img.onerror = null; img.src = "logo.png" };
-  return el("button", {className:"card", onclick: () => open(c, list)}, el("i", {}, img), el("b", {textContent:c.n}), el("small", {textContent:c.q}));
+  return el("button", {className:"card", "data-u": c.u, onclick: () => { cameFrom = c.u; open(c, list) }}, el("i", {}, img), el("b", {textContent:c.n}), el("small", {textContent:c.q}));
 }
 function grid(list, empty){
   if (!list.length) return [el("p", {className:"empty", textContent:empty})];
@@ -159,7 +181,7 @@ function draw(top){
   const m = $("#main"); m.replaceChildren();
   if (!all.length) m.append(el("p", {className:"empty", textContent: failed ? "Can't reach the channel list. Check your connection." : "Finding what's live…"}), failed ? el("button", {className:"more", textContent:"Try again", onclick: load}) : "");
   else if (tab == "home") {
-    const chips = el("div", {className:"chips"}, ...SECTIONS.filter(([s]) => inside(s).length).map(([s,t]) => el("button", {className:"chip" + (section == s ? " on" : ""), onclick(){ section = section == s ? null : s; draw(true) }}, icon(s), el("span", {textContent:t}))));
+    const chips = el("div", {className:"chips"}, ...SECTIONS.filter(([s]) => inside(s).length).map(([s,t]) => el("button", {className:"chip" + (section == s ? " on" : ""), onclick(){ section = section == s ? null : s; draw(true) }}, icon(s == "home" ? "reno" : s), el("span", {textContent:t}))));
     if (!section) { const h = new Date().getHours(); m.append(el("h1", {textContent:`Good ${h < 12 ? "morning" : h < 18 ? "afternoon" : "evening"}`})) }
     m.append(chips); chips.querySelector(".on")?.scrollIntoView({inline:"center", block:"nearest"});
     if (section) m.append(...grid(inside(section), ""));
@@ -170,6 +192,7 @@ function draw(top){
   } else if (tab == "saved") m.append(el("h1", {textContent:"Favourites"}), ...grid(pick(store.get("fav")), "Open a channel and tap the star to keep it here."), el("p", {className:"empty", textContent:"Intro clips: Mixkit, and Tears of Steel © Blender Foundation (mango.blender.org), CC BY 3.0, edited. Channel lists: iptv-org. Streams belong to their broadcasters; nothing is hosted here."}));
   else drawMulti(m);
   if (top) scrollTo(0, 0);
+  if (kb) settle();
 }
 
 /* Multi-view: up to four at once, sound from the one you tap. */
@@ -203,6 +226,7 @@ function open(c, list){
   store.set("recent", [c.u, ...store.get("recent").filter(u => u != c.u)].slice(0, 14));
   if ("mediaSession" in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({title:c.n, artist:"JAVITRON", artwork:[{src:"icon.png", sizes:"512x512", type:"image/png"}]});
   const step = d => { const l = now.list; open(l[(l.indexOf(now.c) + d + l.length) % l.length], l) };
+  const full = el("button", {className:"act", onclick(){ const s = now.s, v = now.v; if (document.fullscreenElement) document.exitFullscreen(); else if (s.requestFullscreen) s.requestFullscreen().catch(() => v.webkitEnterFullscreen?.()); else v.webkitEnterFullscreen?.() }}, icon("multi"), el("span", {textContent:"Full screen"}));
   const star = el("button", {className:"act star"}, icon("star"), el("span")), mv = el("button", {className:"act"}, icon("multi"), el("span"));
   const mark = () => { const f = store.get("fav").includes(c.u), n = multi.includes(c.u); star.classList.toggle("on", f); star.lastChild.textContent = f ? "Saved" : "Favourite"; mv.classList.toggle("on", n); mv.lastChild.textContent = n ? "In multi-view" : "Multi-view" };
   star.onclick = () => { const f = store.get("fav"); store.set("fav", f.includes(c.u) ? f.filter(u => u != c.u) : [c.u, ...f]); mark() };
@@ -210,12 +234,12 @@ function open(c, list){
   mark();
   const i = list.indexOf(c), near = [...list.slice(i + 1), ...list.slice(0, Math.max(i, 0))].slice(0, 30), kids = [...p.children], below = [
     el("div", {className:"info"}, el("div", {}, el("h2", {textContent:c.n}), el("p", {textContent:["Live", c.q].filter(Boolean).join(" · ")})), el("button", {className:"round", "aria-label":"Close", onclick: () => history.back()}, icon("down"))),
-    el("div", {className:"acts"}, el("button", {className:"act", onclick: () => step(-1)}, icon("prev"), el("span", {textContent:"Previous"})), star, mv, el("button", {className:"act", onclick: () => step(1)}, icon("next"), el("span", {textContent:"Next"}))),
+    el("div", {className:"acts"}, el("button", {className:"act", onclick: () => step(-1)}, icon("prev"), el("span", {textContent:"Previous"})), full, star, mv, el("button", {className:"act", onclick: () => step(1)}, icon("next"), el("span", {textContent:"Next"}))),
     near.length ? el("div", {className:"bar"}, el("h2", {textContent:"Up next"})) : "", el("div", {className:"grid"}, ...near.map(x => card(x, list)))];
   if (kids[0] != now.s) p.replaceChildren(now.s); else kids.slice(1).forEach(k => k.remove()); // moving the video would stop it
-  p.append(...below); p.hidden = false; p.scrollTop = 0; document.body.style.overflow = "hidden";
+  p.append(...below); p.hidden = false; p.scrollTop = 0; document.body.style.overflow = "hidden"; if (kb) full.focus();
 }
-addEventListener("popstate", () => { if (!now) return; now.tuner.stop(); now = null; $("#player").hidden = true; $("#player").replaceChildren(); document.body.style.overflow = ""; const y = scrollY; draw(); scrollTo(0, y) });
+addEventListener("popstate", () => { if (!now) return; now.tuner.stop(); now = null; $("#player").hidden = true; $("#player").replaceChildren(); document.body.style.overflow = ""; const y = scrollY; document.activeElement?.blur(); draw(); scrollTo(0, y); if (kb) settle() });
 
 async function load(){
   failed = false; if (!all.length) draw();
@@ -227,9 +251,65 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) retur
   [now?.tuner, ...tiles.map(t => t.tuner)].forEach(t => t?.c && t.v.paused && t.load()) });
 
 const film = $("#film video");
-function enter(){ film.pause(); film.removeAttribute("src"); film.load(); $("#gate").classList.add("off"); setTimeout(() => $("#gate").remove(), 500) }
+var enter = function(){ film.pause(); film.removeAttribute("src"); film.load(); $("#gate").classList.add("off"); setTimeout(() => $("#gate").remove(), 500) };
 $("#go").onclick = () => { $("#film").hidden = false; film.onended = film.onerror = enter; film.play().catch(enter) };
 $("#quick").onclick = $("#cut").onclick = enter;
+/* Remote control: arrows move between buttons, OK picks, Back goes back. */
+let kb = false, cameFrom = null;
+const backKeys = ["Escape", "GoBack", "BrowserBack", "Back"], backCodes = [461, 10009, 8];
+function choices(){
+  const box = document.getElementById("gate") || (!$("#player").hidden && $("#player")) || document.body;
+  return [...box.querySelectorAll("button,input")].filter(e => { if (e.closest("[hidden]") || e.disabled) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (box != document.body || !e.closest("#player,#gate")) });
+}
+function settle(){
+  // After the page is rebuilt, land on something sensible.
+  if (document.activeElement && document.activeElement != document.body && document.contains(document.activeElement)) return;
+  const was = cameFrom && [...document.querySelectorAll("main .card")].find(e => e.dataset.u == cameFrom);
+  cameFrom = null;
+  const pick = was || document.querySelector("#gate:not(.off) #go") || document.querySelector(".chip.on") || document.querySelector("main .card, main .chip, main input, main button") || document.querySelector("nav button.on");
+  pick?.focus({preventScroll:true}); pick?.scrollIntoView({block:"nearest", inline:"center"});
+}
+function move(dir){
+  const from = document.activeElement, all = choices();
+  if (!from || !all.includes(from)) return settle();
+  const a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+  let best = null, score = Infinity;
+  for (const e of all) {
+    if (e == from) continue;
+    const b = e.getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2;
+    const along = {left: ax - bx, right: bx - ax, up: ay - by, down: by - ay}[dir];
+    const edge = {left: a.left - b.right, right: b.left - a.right, up: a.top - b.bottom, down: b.top - a.bottom}[dir];
+    if (along <= 2 || edge < -Math.min(a.width, a.height) / 2) continue;
+    const side = dir == "left" || dir == "right" ? Math.abs(by - ay) : Math.abs(bx - ax);
+    const s = Math.max(edge, 0) + side * (dir == "up" || dir == "down" ? 0.6 : 3);
+    if (s < score) { score = s; best = e }
+  }
+  if (!best) return;
+  best.focus({preventScroll:true});
+  best.scrollIntoView({block: best.closest("nav") || best.closest("#player") ? "nearest" : "center", inline: "center", behavior: "smooth"});
+}
+function back(){
+  if (document.fullscreenElement) return document.exitFullscreen();
+  if (!$("#player").hidden) return history.back();
+  if (section || tab != "home") { section = null; tab = "home"; draw(true); }
+}
+addEventListener("keydown", e => {
+  const dir = {ArrowLeft:"left", ArrowRight:"right", ArrowUp:"up", ArrowDown:"down"}[e.key];
+  const typing = document.activeElement?.tagName == "INPUT";
+  if (dir) {
+    if (typing && (dir == "left" || dir == "right")) return;
+    if (!kb) { kb = true; document.documentElement.classList.add("kb") }
+    e.preventDefault(); move(dir);
+  } else if ((backKeys.includes(e.key) || backCodes.includes(e.keyCode)) && !(typing && e.key == "Backspace")) {
+    if (e.key == "Escape" && document.fullscreenElement) return;
+    e.preventDefault(); back();
+  } else if (e.key == "Enter" && !kb) { kb = true; document.documentElement.classList.add("kb") }
+});
+addEventListener("mousedown", () => { kb = false; document.documentElement.classList.remove("kb") });
+const _enter = enter;
+enter = function(){ _enter(); setTimeout(settle, 550) };
+$("#quick").onclick = $("#cut").onclick = enter;
+$("#go").focus();
 load();
 </script>
 </body>
